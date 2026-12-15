@@ -1,0 +1,8 @@
+#!/bin/sh
+
+for _d in "$APPDIR"/lib/gcc/*/*; do
+	[ -d "$_d" ] || continue
+	export GCC_EXEC_PREFIX="$APPDIR/lib/gcc/"
+	export COMPILER_PATH="$APPDIR/bin:$_d"
+	export LIBRARY_PATH="$_d:$APPDIR/lib"
+done
